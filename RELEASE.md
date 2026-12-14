@@ -19,21 +19,24 @@ The project uses `hatch-vcs` for automatic version management based on git tags:
 #### Local Release Process
 
 1. **Prepare for release**:
+
    ```bash
    # Ensure you're on main branch
    git checkout main
    git pull origin main
-   
+
    # Run tests to ensure everything works
    ./scripts/test.sh
    ```
 
-2. **Create release using the script**:
+1. **Create release using the script**:
+
    ```bash
    ./scripts/release.sh 1.2.3
    ```
 
    This script will:
+
    - Validate the version format
    - Ensure you're on the main branch
    - Run all tests
@@ -46,17 +49,20 @@ The project uses `hatch-vcs` for automatic version management based on git tags:
 If you prefer manual control:
 
 1. **Test everything**:
+
    ```bash
    ./scripts/test.sh
    ```
 
-2. **Create and push tag**:
+1. **Create and push tag**:
+
    ```bash
    git tag -a v1.2.3 -m "Release version 1.2.3"
    git push origin v1.2.3
    ```
 
-3. **GitHub Actions will automatically**:
+1. **GitHub Actions will automatically**:
+
    - Run tests on all platforms
    - Build Python packages
    - Build binary executables
@@ -67,35 +73,38 @@ If you prefer manual control:
 
 ### Available Scripts
 
-| Script | Purpose |
-|--------|---------|
-| `./scripts/dev-setup.sh` | Set up development environment |
-| `./scripts/test.sh` | Run comprehensive tests |
-| `./scripts/build.sh` | Build Python packages |
-| `./scripts/build-binary.sh` | Build platform-specific binary |
-| `./scripts/release.sh X.Y.Z` | Create complete release |
+| Script                       | Purpose                        |
+| ---------------------------- | ------------------------------ |
+| `./scripts/dev-setup.sh`     | Set up development environment |
+| `./scripts/test.sh`          | Run comprehensive tests        |
+| `./scripts/build.sh`         | Build Python packages          |
+| `./scripts/build-binary.sh`  | Build platform-specific binary |
+| `./scripts/release.sh X.Y.Z` | Create complete release        |
 
 ### Development Workflow
 
 1. **Initial setup**:
+
    ```bash
    ./scripts/dev-setup.sh
    ```
 
-2. **During development**:
+1. **During development**:
+
    ```bash
    # Run tests frequently
    ./scripts/test.sh
-   
+
    # Build and test locally
    ./scripts/build.sh
    ```
 
-3. **Before releasing**:
+1. **Before releasing**:
+
    ```bash
    # Final test run
    ./scripts/test.sh
-   
+
    # Create release
    ./scripts/release.sh 1.2.3
    ```
@@ -112,7 +121,8 @@ See `GITHUB_ACTIONS_SETUP.md` for complete setup instructions.
 
 **Trigger**: Push to main branch or pull request
 
-**Actions**: 
+**Actions**:
+
 - Tests on Ubuntu, Windows, macOS
 - Python versions: 3.10, 3.11, 3.12
 - Linting with ruff
@@ -124,27 +134,30 @@ See `GITHUB_ACTIONS_SETUP.md` for complete setup instructions.
 **Trigger**: Push tag matching `v*` (e.g., `v1.2.3`)
 
 **Actions**:
+
 1. **Test**: Run full test suite on all platforms
-2. **Build Python Package**: Create wheel and source distribution
-3. **Build Binaries**: Create standalone executables for:
+1. **Build Python Package**: Create wheel and source distribution
+1. **Build Binaries**: Create standalone executables for:
    - Linux (`vidkompy-linux`)
    - Windows (`vidkompy-windows.exe`)
    - macOS (`vidkompy-macos`)
-4. **Create GitHub Release**: Automatically with generated notes
-5. **Publish to PyPI**: Using trusted publishing (no API key needed)
+1. **Create GitHub Release**: Automatically with generated notes
+1. **Publish to PyPI**: Using trusted publishing (no API key needed)
 
 ### Setting Up GitHub Actions
 
 #### Manual Setup Steps
 
 1. **Copy workflow files**:
+
    ```bash
    mkdir -p .github/workflows
    cp github-workflows/ci.yml .github/workflows/
    cp github-workflows/release.yml .github/workflows/
    ```
 
-2. **Commit and push**:
+1. **Commit and push**:
+
    ```bash
    git add .github/workflows/
    git commit -m "feat: add GitHub Actions CI/CD workflows"
@@ -154,7 +167,7 @@ See `GITHUB_ACTIONS_SETUP.md` for complete setup instructions.
 #### Required Repository Secrets
 
 1. **PyPI Publishing**: Set up trusted publishing in PyPI settings
-2. **GitHub Token**: Automatically provided by GitHub
+1. **GitHub Token**: Automatically provided by GitHub
 
 #### Optional Configuration
 
@@ -192,15 +205,18 @@ The release process creates standalone executables that don't require Python ins
 ### For End Users
 
 1. **PyPI (Recommended)**:
+
    ```bash
    pip install vidkompy
    ```
 
-2. **GitHub Releases**:
+1. **GitHub Releases**:
+
    - Download from GitHub releases page
    - Choose appropriate binary for your platform
 
-3. **From Source**:
+1. **From Source**:
+
    ```bash
    git clone https://github.com/twardoch/vidkompy.git
    cd vidkompy
@@ -220,9 +236,9 @@ cd vidkompy
 ### Test Categories
 
 1. **Unit Tests**: Core functionality testing
-2. **Integration Tests**: CLI and workflow testing
-3. **Import Tests**: Module import validation
-4. **Version Tests**: Versioning system validation
+1. **Integration Tests**: CLI and workflow testing
+1. **Import Tests**: Module import validation
+1. **Version Tests**: Versioning system validation
 
 ### Test Commands
 
@@ -244,9 +260,9 @@ python -m pytest --cov=src/vidkompy tests/
 ### Common Issues
 
 1. **FFmpeg not found**: Install FFmpeg and ensure it's in PATH
-2. **Import errors**: Run `./scripts/dev-setup.sh` to install dependencies
-3. **Version issues**: Delete `src/vidkompy/__version__.py` and rebuild
-4. **Binary build fails**: Ensure all dependencies are installed
+1. **Import errors**: Run `./scripts/dev-setup.sh` to install dependencies
+1. **Version issues**: Delete `src/vidkompy/__version__.py` and rebuild
+1. **Binary build fails**: Ensure all dependencies are installed
 
 ### Debug Commands
 
@@ -276,7 +292,8 @@ ffmpeg -version
 ## Support
 
 For issues with the release system:
+
 1. Check GitHub Actions logs
-2. Verify all dependencies are installed
-3. Ensure FFmpeg is available
-4. Check PyPI trusted publishing configuration
+1. Verify all dependencies are installed
+1. Ensure FFmpeg is available
+1. Check PyPI trusted publishing configuration

@@ -30,14 +30,14 @@ logger = logging.getLogger(__name__)
 #     PHASE_CORRELATION_AVAILABLE = True
 # except ImportError:
 #     PHASE_CORRELATION_AVAILABLE = False
-PHASE_CORRELATION_AVAILABLE = False # Hardcode to False for MVP as the algorithm is deferred
+PHASE_CORRELATION_AVAILABLE = (
+    False  # Hardcode to False for MVP as the algorithm is deferred
+)
 
 
 @dataclass
 class PerformanceStats:
-    """Container for performance timing statistics.
-
-"""
+    """Container for performance timing statistics."""
 
     template_matching_time: float = 0.0
     parallel_matching_time: float = 0.0
@@ -49,9 +49,7 @@ class PerformanceStats:
 
 
 class FeatureDetector(Enum):
-    """Enumeration of available feature detectors.
-
-"""
+    """Enumeration of available feature detectors."""
 
     ORB = "orb"
     # AKAZE = "akaze" # Deferred post-MVP
@@ -74,9 +72,7 @@ class TemplateMatchingAlgorithm:
     """
 
     def __init__(self, verbose: bool = False):
-        """Initialize the template matching algorithm.
-
-"""
+        """Initialize the template matching algorithm."""
         self.method = cv2.TM_CCOEFF_NORMED
         self.verbose = verbose
         self.performance_stats = PerformanceStats()
@@ -300,9 +296,7 @@ class TemplateMatchingAlgorithm:
         scales = np.linspace(scale_range[0], scale_range[1], scale_steps)
 
         def process_scale(scale):
-            """Process a single scale factor.
-
-"""
+            """Process a single scale factor."""
             # Use the extracted _match_at_scale method
             result = self._match_at_scale(
                 template_gray, image_gray, scale, "parallel_template"
@@ -386,9 +380,7 @@ class FeatureMatchingAlgorithm:
         self._init_feature_detectors(max_features)
 
     def _init_feature_detectors(self, max_features: int):
-        """Initialize various feature detectors for robust matching.
-
-"""
+        """Initialize various feature detectors for robust matching."""
         self.available_detectors = set()
         self.detectors = {}
 
@@ -401,7 +393,9 @@ class FeatureMatchingAlgorithm:
             if self.verbose:
                 logger.debug("ORB feature detector initialized.")
         except AttributeError:
-            logger.error("ORB feature detector not available. Feature matching will fail.")
+            logger.error(
+                "ORB feature detector not available. Feature matching will fail."
+            )
             # No need to add to self.available_detectors if it fails
 
         if self.verbose:
@@ -409,7 +403,10 @@ class FeatureMatchingAlgorithm:
             logger.debug(f"Available MVP detectors: {available_names}")
 
     def enhanced_feature_matching(
-        self, template: np.ndarray, image: np.ndarray, detector_type: str = "orb" # Added detector_type for future flexibility, defaults to ORB for MVP
+        self,
+        template: np.ndarray,
+        image: np.ndarray,
+        detector_type: str = "orb",  # Added detector_type for future flexibility, defaults to ORB for MVP
     ) -> MatchResult | None:
         """
         Enhanced feature-based matching using ORB detector for MVP.
@@ -428,10 +425,17 @@ class FeatureMatchingAlgorithm:
         """
         start_time = time.time()
 
-        if detector_type.lower() != "orb" or FeatureDetector.ORB not in self.available_detectors:
-            logger.error(f"{detector_type.upper()} detector not available or not supported for MVP. Defaulting to ORB if available, else failing.")
+        if (
+            detector_type.lower() != "orb"
+            or FeatureDetector.ORB not in self.available_detectors
+        ):
+            logger.error(
+                f"{detector_type.upper()} detector not available or not supported for MVP. Defaulting to ORB if available, else failing."
+            )
             if FeatureDetector.ORB not in self.available_detectors:
-                logger.error("ORB detector is not available. Cannot perform feature matching.")
+                logger.error(
+                    "ORB detector is not available. Cannot perform feature matching."
+                )
                 return None
             # If ORB is available but a different one was requested, we log and proceed with ORB.
             # This maintains the MVP constraint of using only ORB for now.
@@ -440,7 +444,6 @@ class FeatureMatchingAlgorithm:
         else:
             detector_name = "ORB"
             detector = self.detectors[FeatureDetector.ORB]
-
 
         # Convert to grayscale
         template_gray = ensure_gray(template)
@@ -697,7 +700,7 @@ class SubPixelRefinementAlgorithm:
 
             return float(correlation)
 
-        except Exception: # Fixed bare except
+        except Exception:  # Fixed bare except
             return 0.0
 
 
@@ -713,9 +716,7 @@ class PhaseCorrelationAlgorithm:
     """
 
     def __init__(self, verbose: bool = False):
-        """Initialize the phase correlation algorithm.
-
-"""
+        """Initialize the phase correlation algorithm."""
         self.verbose = verbose
         self.performance_stats = PerformanceStats()
 
@@ -820,9 +821,7 @@ class HybridMatchingAlgorithm:
     """
 
     def __init__(self, verbose: bool = False):
-        """Initialize the hybrid matching algorithm.
-
-"""
+        """Initialize the hybrid matching algorithm."""
         self.verbose = verbose
         self.template_matcher = TemplateMatchingAlgorithm(verbose)
         self.feature_matcher = FeatureMatchingAlgorithm(verbose=verbose)

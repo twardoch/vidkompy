@@ -58,7 +58,7 @@ def _lazy_composite_videos(
     output: str | Path | None = None,
     # engine: str = "full", # MVP: Fixed to "full"
     drift_interval: int = 10,
-    margin: int = 8, # Note: Related to deferred TimeMode.BORDER
+    margin: int = 8,  # Note: Related to deferred TimeMode.BORDER
     smooth: bool = False,
     gpu: bool = False,
     window: int = 10,
@@ -141,9 +141,7 @@ def _lazy_composite_videos(
 
 
 def cli():
-    """Main CLI entry point with subcommands.
-
-"""
+    """Main CLI entry point with subcommands."""
 
     fire.Fire(
         {

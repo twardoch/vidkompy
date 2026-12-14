@@ -10,7 +10,7 @@ used across the application.
 
 import sys
 from typing import TYPE_CHECKING
-from loguru import logger # Moved to top
+from loguru import logger  # Moved to top
 
 if TYPE_CHECKING:
     from loguru import Logger

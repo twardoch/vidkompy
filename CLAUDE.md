@@ -69,4 +69,3 @@ When you’re finished, print "Wait, but" to go back, think & reflect, revise & 
 ```
 
 Be creative, diligent, critical, relentless & funny! </guidelines>
-

@@ -121,15 +121,16 @@ class TemporalSyncer:
             )
 
             # For MVP, default to TunnelFullSyncer. TunnelMaskSyncer is deferred.
-            logger.info("MVP: Using TunnelFullSyncer as the default temporal alignment engine.")
+            logger.info(
+                "MVP: Using TunnelFullSyncer as the default temporal alignment engine."
+            )
             self.tunnel_syncer = TunnelFullSyncer(config)
             # if self.engine_mode == "full":
             #     self.tunnel_syncer = TunnelFullSyncer(config)
             # else:  # mask , deferred post-MVP
             #     logger.info(f"Mask engine selected, but deferring to TunnelFullSyncer for MVP.")
             #     self.tunnel_syncer = TunnelFullSyncer(config) # Fallback to Full for MVP
-                # self.tunnel_syncer = TunnelMaskSyncer(config)
-
+            # self.tunnel_syncer = TunnelMaskSyncer(config)
 
         # For tunnel engine, we assume spatial alignment is already done
         # The tunnel engine operates on spatially aligned frames
@@ -189,9 +190,7 @@ class TemporalSyncer:
     def _create_direct_mapping(
         self, bg_info: VideoInfo, fg_info: VideoInfo
     ) -> TemporalSync:
-        """Create simple direct frame mapping as fallback.
-
-"""
+        """Create simple direct frame mapping as fallback."""
         fps_ratio = bg_info.fps / fg_info.fps if fg_info.fps > 0 else 1.0
 
         alignments = []

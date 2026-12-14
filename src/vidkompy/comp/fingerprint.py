@@ -147,11 +147,14 @@ class FrameFingerprinter:
                 logger.warning(f"Failed to compute phash: {e}")
 
         # Add color histogram as additional feature (MVP)
-        if len(frame.shape) == 3: # Ensure it's a color frame before computing color histogram
+        if (
+            len(frame.shape) == 3
+        ):  # Ensure it's a color frame before computing color histogram
             fingerprint["histogram"] = self._compute_color_histogram(std_frame)
-        elif len(std_frame.shape) == 3: # Fallback for already standardized color frames
-             fingerprint["histogram"] = self._compute_color_histogram(std_frame)
-
+        elif (
+            len(std_frame.shape) == 3
+        ):  # Fallback for already standardized color frames
+            fingerprint["histogram"] = self._compute_color_histogram(std_frame)
 
         return fingerprint
 
@@ -284,19 +287,28 @@ class FrameFingerprinter:
                 # Construct weights array for Numba: phash weight, then histogram weight
                 # The Numba function compute_weighted_similarity expects weights for hashes first, then for histogram.
                 numba_weights = np.array([mvp_weight_map["phash"]], dtype=np.float64)
-                if hist_score > 0: # Add histogram weight only if histogram is being considered
-                    numba_weights = np.append(numba_weights, mvp_weight_map["histogram"])
+                if (
+                    hist_score > 0
+                ):  # Add histogram weight only if histogram is being considered
+                    numba_weights = np.append(
+                        numba_weights, mvp_weight_map["histogram"]
+                    )
 
-                return compute_weighted_similarity(phash_norm_dist_array, hist_score, numba_weights)
+                return compute_weighted_similarity(
+                    phash_norm_dist_array, hist_score, numba_weights
+                )
             except Exception as e:
-                logger.warning(f"Numba weighted similarity computation failed for phash/hist: {e}. Falling back.")
+                logger.warning(
+                    f"Numba weighted similarity computation failed for phash/hist: {e}. Falling back."
+                )
                 # Fallback to standard Python implementation below
-        elif self.use_numba and hist_score > 0 and not hash_distances: # Only histogram available
+        elif (
+            self.use_numba and hist_score > 0 and not hash_distances
+        ):  # Only histogram available
             # If only histogram, and Numba is on, we can simplify, but compute_weighted_similarity expects hash distances.
             # So, pass empty hash distances and let it handle it or fall through to Python.
             # For simplicity, let's fall through to Python part for hist-only case.
             pass
-
 
         # Standard Python implementation for MVP
         total_score = 0.0
@@ -304,13 +316,15 @@ class FrameFingerprinter:
 
         # Add PHash similarity if present
         if "phash" in fp1 and "phash" in fp2 and hash_distances:
-            phash_similarity = 1.0 - hash_distances[0] # phash is the only hash, so it's at index 0
+            phash_similarity = (
+                1.0 - hash_distances[0]
+            )  # phash is the only hash, so it's at index 0
             weight = mvp_weight_map.get("phash", 0.7)
             total_score += phash_similarity * weight
             total_weight += weight
 
         # Add histogram score if present
-        if hist_score > 0.0: # Check if hist_score is valid and positive
+        if hist_score > 0.0:  # Check if hist_score is valid and positive
             weight = mvp_weight_map.get("histogram", 0.3)
             total_score += hist_score * weight
             total_weight += weight
@@ -451,7 +465,9 @@ class FrameFingerprinter:
                     total_similarity_weight += weight
 
                 # Add histogram correlations if available
-                if "histogram" in fps1[0] and all("histogram" in fp for fp in fps1 + fps2):
+                if "histogram" in fps1[0] and all(
+                    "histogram" in fp for fp in fps1 + fps2
+                ):
                     hist_weight = mvp_weight_map.get("histogram", 0.3)
                     for i in range(n1):
                         for j in range(n2):
@@ -463,9 +479,8 @@ class FrameFingerprinter:
 
                 if total_similarity_weight > 0:
                     similarities /= total_similarity_weight
-                else: # Should not happen if there's at least phash or histogram
+                else:  # Should not happen if there's at least phash or histogram
                     similarities = np.zeros((n1, n2), dtype=np.float32)
-
 
                 return similarities
 
@@ -556,8 +571,8 @@ class FrameFingerprinter:
         """
         size = 0
         # PHash size (typically 8 bytes for 64-bit hash)
-        if "phash" in self.hashers : # Check if phash is available
-             size += 8
+        if "phash" in self.hashers:  # Check if phash is available
+            size += 8
 
         # Add histogram size (32 bins * 3 channels = 96 floats)
         size += 32 * 3

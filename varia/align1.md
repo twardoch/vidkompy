@@ -100,25 +100,26 @@ Find:
    - For images: Load directly
    - For videos: Extract the first n frames from the beginning
 
-2. **Multi-Scale Template Matching**:
+1. **Multi-Scale Template Matching**:
 
    - Test scale factors from 10% to 100% in 50 steps
    - Use normalized cross-correlation for robustness to lighting changes
    - Convert to grayscale for faster processing
 
-3. **Feature-Based Backup**:
+1. **Feature-Based Backup**:
 
    - Use ORB (Oriented FAST and Rotated BRIEF) feature detection
    - Match keypoints between FG and BG frames
    - Estimate transformation using RANSAC-based homography
 
-4. **Multi-Frame Averaging**:
+1. **Multi-Frame Averaging**:
 
    - Process all FG×BG frame combinations
    - Weight results by confidence scores
    - Average similar results for increased robustness
 
-5. **Result Calculation**:
+1. **Result Calculation**:
+
    - Forward transformation: FG → thumbnail in BG
    - Reverse transformation: BG upscaled to match FG size
 

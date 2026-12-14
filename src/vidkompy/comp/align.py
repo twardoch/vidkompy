@@ -318,11 +318,12 @@ class AlignmentEngine:
             # This suggests cli_window_size might not be correctly plumbed to TunnelConfig.
             # However, TemporalSyncer's __init__ takes a window argument. Let's assume it's handled there.
             # If TemporalSyncer.cli_window_size is a property, this is fine.
-             if hasattr(self.temporal_aligner, 'cli_window_size'):
+            if hasattr(self.temporal_aligner, "cli_window_size"):
                 self.temporal_aligner.cli_window_size = window
-             else:
-                logger.warning("TemporalSyncer does not have cli_window_size attribute. Window parameter might not be applied to Tunnel engine.")
-
+            else:
+                logger.warning(
+                    "TemporalSyncer does not have cli_window_size attribute. Window parameter might not be applied to Tunnel engine."
+                )
 
         # For MVP, TimeMode.PRECISE (which uses Tunnel Syncers via TemporalSyncer.sync_frames) is the primary path.
         # TimeMode.BORDER is deferred.
@@ -330,7 +331,9 @@ class AlignmentEngine:
             logger.info("Using PRECISE temporal alignment (Tunnel Syncer based).")
             return self.temporal_aligner.sync_frames(bg_info, fg_info, trim)
         else:
-            logger.warning(f"Unsupported TimeMode '{mode}'. Defaulting to PRECISE temporal alignment.")
+            logger.warning(
+                f"Unsupported TimeMode '{mode}'. Defaulting to PRECISE temporal alignment."
+            )
             return self.temporal_aligner.sync_frames(bg_info, fg_info, trim)
 
     def _compose_video(

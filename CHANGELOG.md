@@ -3,27 +3,28 @@
 ## [Unreleased]
 
 ### Changed
+
 - **Documentation:** Rewrote `README.md` to be a comprehensive one-page documentation.
-    - Divided into an "Accessible Overview" (what, who, why, install, CLI & programmatic usage) and a "Technical Deep-Dive" (how it works, architecture, algorithms, performance, development & contribution guidelines).
-    - Incorporated information from `AGENT.md` and `CLAUDE.md` guidelines.
-    - Added detailed examples for programmatic usage of `composite_videos` and `ThumbnailFinder.find_thumbnail`.
+  - Divided into an "Accessible Overview" (what, who, why, install, CLI & programmatic usage) and a "Technical Deep-Dive" (how it works, architecture, algorithms, performance, development & contribution guidelines).
+  - Incorporated information from `AGENT.md` and `CLAUDE.md` guidelines.
+  - Added detailed examples for programmatic usage of `composite_videos` and `ThumbnailFinder.find_thumbnail`.
 - **MVP Streamlining: `align` module simplification:**
-    - `FeatureMatchingAlgorithm` now uses only ORB detector for MVP (AKAZE, SIFT deferred).
-    - Advanced algorithms (`SubPixelRefinement`, `PhaseCorrelation`, `Hybrid`) effectively deferred by simplifying `PrecisionAnalyzer`.
-    - `PrecisionAnalyzer` now focuses on Levels 0-2 (Ballpark, Coarse, Balanced) for MVP; higher levels reuse Level 2 results.
+  - `FeatureMatchingAlgorithm` now uses only ORB detector for MVP (AKAZE, SIFT deferred).
+  - Advanced algorithms (`SubPixelRefinement`, `PhaseCorrelation`, `Hybrid`) effectively deferred by simplifying `PrecisionAnalyzer`.
+  - `PrecisionAnalyzer` now focuses on Levels 0-2 (Ballpark, Coarse, Balanced) for MVP; higher levels reuse Level 2 results.
 - **MVP Streamlining: `comp` module simplification:**
-    - Temporal alignment strategy consolidated: `TemporalSyncer` with `TunnelFullSyncer` is now the sole MVP path for `vidkompy comp`.
-        - `PreciseTemporalAlignment` and `MultiResolutionAligner` (DTW-based) are deferred.
-        - `TimeMode.BORDER` and related `create_border_mask` logic deferred. `TimeMode` enum simplified.
-    - `TemporalSyncer` engine choice simplified: Defaults to `TunnelFullSyncer`. `TunnelMaskSyncer` and the `engine` CLI parameter for `vidkompy comp` are deferred for MVP.
-    - `FrameFingerprinter` simplified: Uses only PHash and color histogram for MVP. Other hashes (Average, ColorMoment, MarrHildreth) deferred.
+  - Temporal alignment strategy consolidated: `TemporalSyncer` with `TunnelFullSyncer` is now the sole MVP path for `vidkompy comp`.
+    - `PreciseTemporalAlignment` and `MultiResolutionAligner` (DTW-based) are deferred.
+    - `TimeMode.BORDER` and related `create_border_mask` logic deferred. `TimeMode` enum simplified.
+  - `TemporalSyncer` engine choice simplified: Defaults to `TunnelFullSyncer`. `TunnelMaskSyncer` and the `engine` CLI parameter for `vidkompy comp` are deferred for MVP.
+  - `FrameFingerprinter` simplified: Uses only PHash and color histogram for MVP. Other hashes (Average, ColorMoment, MarrHildreth) deferred.
 - **CI Fix:** Corrected typo in `.github/workflows/push.yml` (`vidkompo` to `vidkompy`).
 
 ### Added
 
 - **Explicit positioning support**: New CLI arguments for manual spatial alignment control:
   - `--x_shift`: Set explicit x position of foreground video (disables auto-alignment)
-  - `--y_shift`: Set explicit y position of foreground video (disables auto-alignment)  
+  - `--y_shift`: Set explicit y position of foreground video (disables auto-alignment)
   - `--zero_shift`: Force position to (0,0) and disable all scaling/auto-alignment
 
 ### Fixed
@@ -78,6 +79,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Added `@classmethod from_path()` to `VideoInfo` to encapsulate ffprobe calls
 
 - **Enum Cleanup**:
+
   - Removed legacy `FRAMES` alias from `TemporalMethod`, keeping canonical `CLASSIC`
   - Updated all call sites to use consistent enum values
 
@@ -173,6 +175,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Numba JIT-compiled correlation functions for maximum speed
 
 - **`SubPixelRefinementAlgorithm`**: Precision enhancement system
+
   - Refines position estimates with sub-pixel accuracy
   - Local search testing sub-pixel offsets around initial estimates
   - Direct normalized correlation calculation for fine-tuning
@@ -308,7 +311,7 @@ The new modular architecture consists of 8 specialized modules:
 - **Memory management**: Optimized data structures and reduced memory footprint
 - **Algorithm fallbacks**: Robust fallback mechanisms when primary algorithms fail
 
----
+______________________________________________________________________
 
 ## 🎯 Impact and Significance
 
@@ -335,7 +338,7 @@ This major refactoring represents a fundamental transformation of vidkompy's thu
 - **Testability**: Modular design enables comprehensive testing strategies
 - **Documentation**: Comprehensive docstrings and type hints throughout
 
----
+______________________________________________________________________
 
 ## 📚 Migration Guide
 
@@ -353,7 +356,7 @@ This major refactoring represents a fundamental transformation of vidkompy's thu
 - **Extension points**: Add new algorithms by implementing the `MatchResult` interface
 - **Testing**: Each component can now be tested independently with clear boundaries
 
----
+______________________________________________________________________
 
 ## 🔄 Previous Development History
 

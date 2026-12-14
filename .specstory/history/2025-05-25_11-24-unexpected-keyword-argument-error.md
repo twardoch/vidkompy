@@ -4,114 +4,104 @@
 
 _**User**_
 
-15:22:31 | ERROR    | Precise alignment failed: DTWAligner.__init__() got an unexpected keyword argument 'window'
+15:22:31 | ERROR | Precise alignment failed: DTWAligner.__init__() got an unexpected keyword argument 'window'
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
-
-
----
+______________________________________________________________________
 
 I see there's an error with the DTWAligner class initialization. Let me investigate the codebase to understand the issue with the 'window' parameter.
 
----
+______________________________________________________________________
 
 <details>
             <summary>Searched codebase "DTWAligner.__init__ window parameter" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `LLM.txt` | L2135-2178 |
-| `src/vidkompy/core/dtw_aligner.py` | L1-56 |
-| `src/vidkompy/core/dtw_aligner.py` | L419-483 |
-| `LLM.txt` | L2178-2233 |
-| `LLM.txt` | L2269-2300 |
-| `src/vidkompy/core/dtw_aligner.py` | L117-182 |
-| `LLM.txt` | L606-655 |
-| `src/vidkompy/core/multi_resolution_aligner.py` | L1-37 |
-| `src/vidkompy/core/dtw_aligner.py` | L56-117 |
-| `src/vidkompy/core/multi_resolution_aligner.py` | L96-136 |
-| `LLM.txt` | L198-245 |
-| `LLM.txt` | L571-606 |
-| `src/vidkompy/core/precise_temporal_alignment.py` | L118-172 |
-| `src/vidkompy/core/precise_temporal_alignment.py` | L197-246 |
-| `LLM.txt` | L493-533 |
-| `LLM.txt` | L271-316 |
-| `LLM.txt` | L680-729 |
-| `src/vidkompy/core/multi_resolution_aligner.py` | L168-210 |
-| `src/vidkompy/core/precise_temporal_alignment.py` | L82-118 |
-| `src/vidkompy/core/dtw_aligner.py` | L361-419 |
-| `LLM.txt` | L2233-2269 |
-| `LLM.txt` | L6604-6646 |
-| `LLM.txt` | L655-680 |
-| `src/vidkompy/core/temporal_alignment.py` | L32-75 |
-| `src/vidkompy/core/temporal_alignment.py` | L1120-1166 |
+
+| File                                              | Lines      |
+| ------------------------------------------------- | ---------- |
+| `LLM.txt`                                         | L2135-2178 |
+| `src/vidkompy/core/dtw_aligner.py`                | L1-56      |
+| `src/vidkompy/core/dtw_aligner.py`                | L419-483   |
+| `LLM.txt`                                         | L2178-2233 |
+| `LLM.txt`                                         | L2269-2300 |
+| `src/vidkompy/core/dtw_aligner.py`                | L117-182   |
+| `LLM.txt`                                         | L606-655   |
+| `src/vidkompy/core/multi_resolution_aligner.py`   | L1-37      |
+| `src/vidkompy/core/dtw_aligner.py`                | L56-117    |
+| `src/vidkompy/core/multi_resolution_aligner.py`   | L96-136    |
+| `LLM.txt`                                         | L198-245   |
+| `LLM.txt`                                         | L571-606   |
+| `src/vidkompy/core/precise_temporal_alignment.py` | L118-172   |
+| `src/vidkompy/core/precise_temporal_alignment.py` | L197-246   |
+| `LLM.txt`                                         | L493-533   |
+| `LLM.txt`                                         | L271-316   |
+| `LLM.txt`                                         | L680-729   |
+| `src/vidkompy/core/multi_resolution_aligner.py`   | L168-210   |
+| `src/vidkompy/core/precise_temporal_alignment.py` | L82-118    |
+| `src/vidkompy/core/dtw_aligner.py`                | L361-419   |
+| `LLM.txt`                                         | L2233-2269 |
+| `LLM.txt`                                         | L6604-6646 |
+| `LLM.txt`                                         | L655-680   |
+| `src/vidkompy/core/temporal_alignment.py`         | L32-75     |
+| `src/vidkompy/core/temporal_alignment.py`         | L1120-1166 |
 
 </details>
 
----
+______________________________________________________________________
 
 Now I can see the issue. Let me look at where DTWAligner is being instantiated with the `window` parameter:
 
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "DTWAligner\(window=" • **3** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
+
+| File                                                                                                            | Line | Match                                        |
+| --------------------------------------------------------------------------------------------------------------- | ---- | -------------------------------------------- |
 | `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/precise_temporal_alignment.py` | L106 | `dtw = DTWAligner(window=len(bg_keyframes))` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/precise_temporal_alignment.py` | L135 | `dtw = DTWAligner(window=window)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/multi_resolution_aligner.py` | L121 | `dtw = DTWAligner(window=window_size)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/multi_resolution_aligner.py` | L189 | `dtw = DTWAligner(window=window)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L221 | `dtw = DTWAligner(window=window_size)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L289 | `dtw = DTWAligner(window=window)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L587 | `dtw = DTWAligner(window=len(bg_keyframes))` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L616 | `dtw = DTWAligner(window=window)` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/precise_temporal_alignment.py` | L135 | `dtw = DTWAligner(window=window)`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/multi_resolution_aligner.py`   | L121 | `dtw = DTWAligner(window=window_size)`       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/multi_resolution_aligner.py`   | L189 | `dtw = DTWAligner(window=window)`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                         | L221 | `dtw = DTWAligner(window=window_size)`       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                         | L289 | `dtw = DTWAligner(window=window)`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                         | L587 | `dtw = DTWAligner(window=len(bg_keyframes))` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                         | L616 | `dtw = DTWAligner(window=window)`            |
 
 </details>
 
----
+______________________________________________________________________
 
 I found the issue! The problem is that the `DTWAligner` class constructor expects a parameter named `window_constraint`, but multiple parts of the code are calling it with `window`. Let me check the DTWAligner constructor to confirm:
 
----
+______________________________________________________________________
 
 Read file: src/vidkompy/core/dtw_aligner.py
 
----
+______________________________________________________________________
 
 Perfect! Now I can see the issue clearly. The `DTWAligner.__init__()` method expects a parameter named `window_constraint`, but several files are calling it with `window`. I need to fix these mismatched parameter names.
 
 Let me fix the files that are calling DTWAligner with the wrong parameter name:
 
----
+______________________________________________________________________
 
+______________________________________________________________________
 
-
----
-
-
-
----
+______________________________________________________________________
 
 Now let me fix the multi_resolution_aligner.py file:
 
----
+______________________________________________________________________
 
+______________________________________________________________________
 
-
----
-
-
-
----
+______________________________________________________________________
 
 Now let me run the formatting commands to fix the linting errors:
 
----
+______________________________________________________________________
 
 ```bash
 cd /Users/adam/Developer/vcs/github.twardoch/pub/vidkompy && fd -e py -x autoflake {} && fd -e py -x pyupgrade --py312-plus {} && fd -e py -x ruff check --output-format=github --fix --unsafe-fixes {} && fd -e py -x ruff format --respect-gitignore --target-version py312 {}
@@ -146,11 +136,11 @@ Rewriting ./src/vidkompy/core/precise_temporal_alignment.py
 
 ```
 
----
+______________________________________________________________________
 
 Great! The code has been formatted and fixed. Let me now test if there are any remaining issues by running the tests:
 
----
+______________________________________________________________________
 
 ```bash
 python -m pytest -xvs
@@ -484,41 +474,41 @@ Results (57.90s):
 
 ```
 
----
+______________________________________________________________________
 
 Perfect! The tests are now passing. Let me verify that the fix is complete by checking if there are any remaining instances of the incorrect parameter name:
 
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "DTWAligner\(window=" • **2** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L221 | `dtw = DTWAligner(window=window_size)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L289 | `dtw = DTWAligner(window=window)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L587 | `dtw = DTWAligner(window=len(bg_keyframes))` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L616 | `dtw = DTWAligner(window=window)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L64 | `| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/precise_temporal_alignment.py` | L106 | `dtw = DTWAligner(window=len(bg_keyframes))` |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L65 | `| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/precise_temporal_alignment.py` | L135 | `dtw = DTWAligner(window=window)` |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L66 | `| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/multi_resolution_aligner.py` | L121 | `dtw = DTWAligner(window=window_size)` |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L67 | `| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/multi_resolution_aligner.py` | L189 | `dtw = DTWAligner(window=window)` |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L68 | `| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L221 | `dtw = DTWAligner(window=window_size)` |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L69 | `| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L289 | `dtw = DTWAligner(window=window)` |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L70 | `| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L587 | `dtw = DTWAligner(window=len(bg_keyframes))` |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L71 | `| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L616 | `dtw = DTWAligner(window=window)` |` |
+
+| File                                                                                                            | Line | Match                                        |
+| --------------------------------------------------------------------------------------------------------------- | ---- | -------------------------------------------- |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                         | L221 | `dtw = DTWAligner(window=window_size)`       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                         | L289 | `dtw = DTWAligner(window=window)`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                         | L587 | `dtw = DTWAligner(window=len(bg_keyframes))` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                         | L616 | `dtw = DTWAligner(window=window)`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L64  | \`                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L65  | \`                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L66  | \`                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L67  | \`                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L68  | \`                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L69  | \`                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L70  | \`                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-25_11-24-untitled.md` | L71  | \`                                           |
 
 </details>
 
----
+______________________________________________________________________
 
 The remaining instances are only in `LLM.txt` (which appears to be documentation) and in the `.specstory/history/` folder (which appears to be historical/documentation). These are not actual code files, so we don't need to fix them. Let me now verify that our changes work by checking if the precise alignment engine can be imported and used:
 
----
+______________________________________________________________________
 
 Model provided invalid arguments to terminal tool.
 
----
+______________________________________________________________________
 
 ```bash
 python -c "from src.vidkompy.utils.dtw_aligner import DTWAligner; from src.vidkompy.utils.precise_temporal_alignment import PreciseTemporalAlignment; from src.vidkompy.utils.multi_resolution_aligner import MultiResolutionAligner; from src.vidkompy.utils.frame_fingerprint import FrameFingerprinter; dtw = DTWAligner(window_constraint=100); print(f'DTWAligner initialized successfully with window: {dtw.window}'); fingerprinter = FrameFingerprinter(use_phash=True); aligner = PreciseTemporalAlignment(fingerprinter); print('PreciseTemporalAlignment initialized successfully'); print('All imports and initializations work correctly!')"
@@ -534,19 +524,19 @@ e_phash'
 adam@Hamlet vidkompy %
 ```
 
----
+______________________________________________________________________
 
 The DTWAligner fix is working, but there's another parameter issue with FrameFingerprinter. Let me check the FrameFingerprinter constructor:
 
----
+______________________________________________________________________
 
 Read file: src/vidkompy/core/frame_fingerprint.py
 
----
+______________________________________________________________________
 
 I can see that the FrameFingerprinter constructor only takes a `log_init` parameter, not `use_phash`. Let me test with the correct parameters:
 
----
+______________________________________________________________________
 
 ```bash
 python -c "from src.vidkompy.utils.dtw_aligner import DTWAligner; from src.vidkompy.utils.precise_temporal_alignment import PreciseTemporalAlignment; from src.vidkompy.utils.frame_fingerprint import FrameFingerprinter; dtw = DTWAligner(window_constraint=100); print(f'DTWAligner initialized successfully with window: {dtw.window}'); fingerprinter = FrameFingerprinter(); aligner = PreciseTemporalAlignment(fingerprinter); print('PreciseTemporalAlignment initialized successfully'); print('All imports and initializations work correctly!')"
@@ -572,23 +562,21 @@ All imports and initializations work correctly!
 adam@Hamlet vidkompy %
 ```
 
----
+______________________________________________________________________
 
 Excellent! The fix is working perfectly. Let me now update the CHANGELOG.md to document this fix:
 
----
+______________________________________________________________________
 
 Read file: CHANGELOG.md
 
----
+______________________________________________________________________
 
 Now let me add the bug fix entry to the changelog:
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Perfect! Now let me summarize what was fixed:
 
@@ -597,20 +585,25 @@ Perfect! Now let me summarize what was fixed:
 I've successfully fixed the **"DTWAligner.__init__() got an unexpected keyword argument 'window'"** error that was preventing the precise alignment engine from working.
 
 ### **The Problem**
+
 The `DTWAligner` class constructor expected a parameter named `window_constraint`, but multiple files were calling it with `window` instead, causing a TypeError when the precise engine tried to initialize.
 
-### **The Solution** 
+### **The Solution**
+
 I corrected the parameter name in the following files:
 
 1. **`src/vidkompy/core/precise_temporal_alignment.py`**:
+
    - Line 106: `DTWAligner(window=len(bg_keyframes))` → `DTWAligner(window_constraint=len(bg_keyframes))`
    - Line 135: `DTWAligner(window=window)` → `DTWAligner(window_constraint=window)`
 
-2. **`src/vidkompy/core/multi_resolution_aligner.py`**:
+1. **`src/vidkompy/core/multi_resolution_aligner.py`**:
+
    - Line 121: `DTWAligner(window=window_size)` → `DTWAligner(window_constraint=window_size)`
    - Line 189: `DTWAligner(window=window)` → `DTWAligner(window_constraint=window)`
 
 ### **Verification**
+
 - ✅ All tests are passing
 - ✅ DTWAligner can be initialized correctly with `window_constraint=100`
 - ✅ PreciseTemporalAlignment initializes successfully
@@ -618,46 +611,49 @@ I corrected the parameter name in the following files:
 - ✅ Code formatting and linting passed
 
 ### **Documentation**
+
 - Updated `CHANGELOG.md` to document this bug fix
 
 The precise alignment engine should now work correctly without the TypeError!
 
 **Wait, but** let me double-check that this fix is complete and that there aren't any other parameter mismatches in the vidkompy codebase that could cause similar issues in the future.
 
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "def __init__.*window" • **3** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L2150 | `def __init__(self, window_constraint: int = 100):` |
+
+| File                                                                                                                        | Line  | Match                                               |
+| --------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------- |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                                                     | L2150 | `def __init__(self, window_constraint: int = 100):` |
 | `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/.specstory/history/2025-05-24_22-29-chat-name-generation.md` | L1741 | `def __init__(self, window_constraint: int = 100):` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/dtw_aligner.py` | L36 | `def __init__(self, window_constraint: int = 100):` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/core/dtw_aligner.py`                            | L36   | `def __init__(self, window_constraint: int = 100):` |
 
 </details>
 
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "__init__.*fingerprinter.*use_" • **0** files</summary>
-        
+
 No results found
+
 </details>
 
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "FrameFingerprinter\(use_" • **0** files</summary>
-        
+
 No results found
+
 </details>
 
----
+______________________________________________________________________
 
 The fix looks comprehensive. Let me run one final test to make sure the precise engine would work in the CLI context:
 
----
+______________________________________________________________________
 
 ```bash
 python -c "from src.vidkompy.utils.alignment_engine import AlignmentEngine; engine = AlignmentEngine(use_precise_engine=True); print('Precise alignment engine initialized successfully')"
@@ -676,27 +672,27 @@ processor'
 adam@Hamlet vidkompy %
 ```
 
----
+______________________________________________________________________
 
 The AlignmentEngine needs a processor argument. Let me check if there are any real integration issues by looking at how the precise engine is actually used in practice:
 
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "use_precise_engine.*True" • **2** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/vidkompy.py` | L103 | `use_precise_engine = True` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt` | L6423 | `use_precise_engine = True` |
+
+| File                                                                                     | Line  | Match                       |
+| ---------------------------------------------------------------------------------------- | ----- | --------------------------- |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/src/vidkompy/vidkompy.py` | L103  | `use_precise_engine = True` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/vidkompy/LLM.txt`                  | L6423 | `use_precise_engine = True` |
 
 </details>
 
----
+______________________________________________________________________
 
 Read file: src/vidkompy/vidkompy.py
 
----
+______________________________________________________________________
 
 Perfect! I can see that the precise engine is correctly integrated. The error message that originally occurred was "Precise alignment failed: DTWAligner.__init__() got an unexpected keyword argument 'window'", which happens specifically during the processing when the precise engine attempts to create DTWAligner instances.
 
@@ -707,21 +703,21 @@ Our fix has addressed this issue by correcting the parameter names from `window`
 **Critin's Check**: The fix is solid because:
 
 1. ✅ We identified the exact source of the error (parameter name mismatch)
-2. ✅ We found all instances of the incorrect parameter usage 
-3. ✅ We corrected them systematically 
-4. ✅ We verified the fixes work with proper initialization tests
-5. ✅ We confirmed the DTWAligner constructor signature is correct
-6. ✅ We documented the fix in the changelog
-7. ✅ All tests pass
+1. ✅ We found all instances of the incorrect parameter usage
+1. ✅ We corrected them systematically
+1. ✅ We verified the fixes work with proper initialization tests
+1. ✅ We confirmed the DTWAligner constructor signature is correct
+1. ✅ We documented the fix in the changelog
+1. ✅ All tests pass
 
 **Ideot's Insight**: This was a classic interface contract violation - the callers were using an old API signature while the implementation had been updated. A simple but critical bug that would completely break the precise engine functionality.
 
 The user should now be able to run:
+
 ```bash
 python -m vidkompy --bg background.mp4 --fg foreground.mp4 --engine precise
 ```
 
 Without encountering the "unexpected keyword argument 'window'" error.
 
----
-
+______________________________________________________________________

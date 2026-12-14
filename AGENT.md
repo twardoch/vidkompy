@@ -68,7 +68,7 @@ Be creative, diligent, critical, relentless & funny! </guidelines>
 
 # `vidkompy`
 
-[![PyPI](https://img.shields.io/pypi/v/vidkompy.svg)](https://pypi.org/project/vidkompy/) [![License](https://img.shields.io/github/license/twardoch/vidkompy.svg)](
+[![PyPI](https://img.shields.io/pypi/v/vidkompy.svg)](https://pypi.org/project/vidkompy/) \[![License](https://img.shields.io/github/license/twardoch/vidkompy.svg)\](
 
 **Intelligent Video Overlay and Synchronization**
 
@@ -76,7 +76,7 @@ Be creative, diligent, critical, relentless & funny! </guidelines>
 
 The core philosophy of `vidkompy` is to treat the **foreground video as the definitive source of quality and timing**. All its frames are preserved without modification or re-timing. The background video is dynamically adapted—stretched, retimed, and selectively sampled—to synchronize perfectly with every frame of the foreground content, ensuring a seamless and coherent final output.
 
----
+______________________________________________________________________
 
 ## 5. Features
 
@@ -104,15 +104,15 @@ The core philosophy of `vidkompy` is to treat the **foreground video as the defi
 
 The `vidkompy` pipeline is a multi-stage process designed for precision and accuracy:
 
-1.  **Video Analysis**: The tool begins by probing both background (BG) and foreground (FG) videos using `ffprobe` to extract essential metadata: resolution, frames per second (FPS), duration, frame count, and audio stream information.
+1. **Video Analysis**: The tool begins by probing both background (BG) and foreground (FG) videos using `ffprobe` to extract essential metadata: resolution, frames per second (FPS), duration, frame count, and audio stream information.
 
-2.  **Spatial Alignment**: To determine _where_ to place the foreground on the background, `vidkompy` extracts a sample frame from the middle of each video (where content is most likely to be stable). It then calculates the optimal (x, y) offset.
+1. **Spatial Alignment**: To determine _where_ to place the foreground on the background, `vidkompy` extracts a sample frame from the middle of each video (where content is most likely to be stable). It then calculates the optimal (x, y) offset.
 
-3.  **Temporal Alignment**: This is the core of `vidkompy`. To determine _when_ to start the overlay and how to map frames over time, the tool generates "fingerprints" of frames from both videos and uses Dynamic Time Warping (DTW) to find the best alignment path. This ensures every foreground frame is matched to the most suitable background frame.
+1. **Temporal Alignment**: This is the core of `vidkompy`. To determine _when_ to start the overlay and how to map frames over time, the tool generates "fingerprints" of frames from both videos and uses Dynamic Time Warping (DTW) to find the best alignment path. This ensures every foreground frame is matched to the most suitable background frame.
 
-4.  **Video Composition**: Once the spatial and temporal alignments are known, `vidkompy` composes the final video. It reads both video streams sequentially (for maximum performance) and, for each foreground frame, fetches the corresponding background frame as determined by the alignment map. The foreground is then overlaid at the correct spatial position.
+1. **Video Composition**: Once the spatial and temporal alignments are known, `vidkompy` composes the final video. It reads both video streams sequentially (for maximum performance) and, for each foreground frame, fetches the corresponding background frame as determined by the alignment map. The foreground is then overlaid at the correct spatial position.
 
-5.  **Audio Integration**: After the silent video is composed, `vidkompy` adds the appropriate audio track (preferring the foreground's audio) with the correct offset to ensure it's perfectly synchronized with the video content.
+1. **Audio Integration**: After the silent video is composed, `vidkompy` adds the appropriate audio track (preferring the foreground's audio) with the correct offset to ensure it's perfectly synchronized with the video content.
 
 ## 7. Modular Architecture
 
@@ -208,36 +208,36 @@ The system offers 5 precision levels with different speed/accuracy trade-offs:
 
 Instead of comparing the millions of pixels in a frame, `vidkompy` creates a tiny, unique "fingerprint" (a hash) for each frame. Comparing these small fingerprints is thousands of times faster and smart enough to ignore minor changes from video compression.
 
----
+______________________________________________________________________
 
 The `FrameFingerprinter` module is designed for ultra-fast and robust frame comparison. It uses perceptual hashing, which generates a compact representation of a frame's visual structure.
 
 The process works as follows:
 
-1.  **Standardization**: The input frame is resized to a small, standard size (e.g., 64x64 pixels) and converted to grayscale. This ensures consistency and focuses on structural information over color.
-2.  **Multi-Algorithm Hashing**: To improve robustness, `vidkompy` computes several types of perceptual hashes for each frame, as different algorithms are sensitive to different visual features:
+1. **Standardization**: The input frame is resized to a small, standard size (e.g., 64x64 pixels) and converted to grayscale. This ensures consistency and focuses on structural information over color.
+1. **Multi-Algorithm Hashing**: To improve robustness, `vidkompy` computes several types of perceptual hashes for each frame, as different algorithms are sensitive to different visual features:
 
 - `pHash` (Perceptual Hash): Analyzes the frequency domain (using DCT), making it robust to changes in brightness, contrast, and gamma correction.
 - `AverageHash`: Computes a hash based on the average color of the frame.
 - `ColorMomentHash`: Captures the color distribution statistics of the frame.
 - `MarrHildrethHash`: Detects edges and shapes, making it sensitive to structural features.
 
-3.  **Combined Fingerprint**: The results from these hashers, along with a color histogram, are combined into a single "fingerprint" dictionary for the frame.
-4.  **Comparison**: To compare two frames, their fingerprints are compared. The similarity is calculated using a weighted average of the normalized Hamming distance between their hashes and the correlation between their histograms. The weights are tuned based on the reliability of each hash type for video content. This entire process is parallelized across multiple CPU cores for maximum speed.
+3. **Combined Fingerprint**: The results from these hashers, along with a color histogram, are combined into a single "fingerprint" dictionary for the frame.
+1. **Comparison**: To compare two frames, their fingerprints are compared. The similarity is calculated using a weighted average of the normalized Hamming distance between their hashes and the correlation between their histograms. The weights are tuned based on the reliability of each hash type for video content. This entire process is parallelized across multiple CPU cores for maximum speed.
 
 ### 8.4. Spatial Alignment (Template Matching)
 
 To find the correct position for the foreground video, the tool takes a screenshot from the middle of it and searches for that exact image within a screenshot from the background video.
 
----
+______________________________________________________________________
 
 Spatial alignment determines the `(x, y)` coordinates at which to overlay the foreground frame onto the background. `vidkompy` uses a highly accurate and efficient method based on template matching.
 
-1.  **Frame Selection**: A single frame is extracted from the temporal midpoint of both the foreground and background videos. This is done to get a representative frame, avoiding potential opening/closing titles or black frames.
-2.  **Grayscale Conversion**: The frames are converted to grayscale. This speeds up the matching process by 3x and makes the alignment more robust to minor color variations between the videos.
-3.  **Template Matching**: The core of the alignment is `cv2.matchTemplate` using the `TM_CCOEFF_NORMED` method. This function effectively "slides" the smaller foreground frame image across the larger background frame image and calculates a normalized cross-correlation score at each position.
-4.  **Locating the Best Match**: The position with the highest correlation score (from `cv2.minMaxLoc`) is considered the best match. This location `(x_offset, y_offset)` represents the top-left corner where the foreground should be placed. The confidence of this match is the correlation score itself, which typically approaches `1.0` for a perfect match.
-5.  **Scaling**: The system checks if the foreground video is larger than the background. If so, it is scaled down to fit, and the scale factor is recorded.
+1. **Frame Selection**: A single frame is extracted from the temporal midpoint of both the foreground and background videos. This is done to get a representative frame, avoiding potential opening/closing titles or black frames.
+1. **Grayscale Conversion**: The frames are converted to grayscale. This speeds up the matching process by 3x and makes the alignment more robust to minor color variations between the videos.
+1. **Template Matching**: The core of the alignment is `cv2.matchTemplate` using the `TM_CCOEFF_NORMED` method. This function effectively "slides" the smaller foreground frame image across the larger background frame image and calculates a normalized cross-correlation score at each position.
+1. **Locating the Best Match**: The position with the highest correlation score (from `cv2.minMaxLoc`) is considered the best match. This location `(x_offset, y_offset)` represents the top-left corner where the foreground should be placed. The confidence of this match is the correlation score itself, which typically approaches `1.0` for a perfect match.
+1. **Scaling**: The system checks if the foreground video is larger than the background. If so, it is scaled down to fit, and the scale factor is recorded.
 
 ### 8.5. Temporal Alignment Engines
 
@@ -246,7 +246,7 @@ Spatial alignment determines the `(x, y)` coordinates at which to overlay the fo
 - **Full** (default): Direct pixel comparison with sliding windows for maximum accuracy
 - **Mask**: Content-focused comparison with intelligent masking for letterboxed content
 
----
+______________________________________________________________________
 
 Temporal alignment is the most critical and complex part of `vidkompy`. The goal is to create a mapping `FrameAlignment(fg_frame_idx, bg_frame_idx)` for every single foreground frame. `vidkompy` provides two optimized engines for this task:
 
@@ -260,13 +260,14 @@ The **Full Engine** uses direct pixel-by-pixel frame comparison with a sliding w
    - **Backward Pass**: Starts from the last FG frame, searches backward
    - Merges both passes for robust alignment
 
-2. **Sliding Window Constraint**:
+1. **Sliding Window Constraint**:
 
    - Enforces monotonicity by design - can only search forward from the last matched frame
    - Window size controls the maximum temporal displacement
    - Prevents temporal jumps and ensures smooth progression
 
-3. **Direct Pixel Comparison**:
+1. **Direct Pixel Comparison**:
+
    - Compares actual pixel values between FG and BG frames
    - No information loss from hashing or fingerprinting
    - More sensitive to compression artifacts but potentially more accurate
@@ -288,13 +289,14 @@ The **Mask Engine** extends the Full engine approach with intelligent masking fo
    - Creates binary mask to focus comparison on actual content
    - Helps with letterboxed or pillarboxed videos
 
-2. **Masked Comparison**:
+1. **Masked Comparison**:
 
    - Only compares pixels within the mask region
    - Ignores black borders and letterboxing
    - More robust for videos with varying aspect ratios
 
-3. **Same Bidirectional Approach**:
+1. **Same Bidirectional Approach**:
+
    - Uses forward and backward passes like Full engine
    - Applies mask during all comparisons
    - Maintains monotonicity constraints
@@ -432,13 +434,13 @@ Recent updates have significantly improved `vidkompy`'s performance and accuracy
 
 The modular architecture delivers excellent performance across different precision levels:
 
-| Precision Level | Processing Time | Use Case | Algorithms Used |
-| --- | --- | --- | --- |
-| **Level 0 (Ballpark)** | ~1ms | Ultra-fast scale estimation | Histogram correlation only |
-| **Level 1 (Coarse)** | ~10ms | Quick template matching | Parallel template matching |
-| **Level 2 (Balanced)** | ~25ms | Default balanced approach | Feature + template matching |
-| **Level 3 (Fine)** | ~50ms | High-quality detection | Hybrid multi-algorithm |
-| **Level 4 (Precise)** | ~200ms | Maximum accuracy | Sub-pixel refinement |
+| Precision Level        | Processing Time | Use Case                    | Algorithms Used             |
+| ---------------------- | --------------- | --------------------------- | --------------------------- |
+| **Level 0 (Ballpark)** | ~1ms            | Ultra-fast scale estimation | Histogram correlation only  |
+| **Level 1 (Coarse)**   | ~10ms           | Quick template matching     | Parallel template matching  |
+| **Level 2 (Balanced)** | ~25ms           | Default balanced approach   | Feature + template matching |
+| **Level 3 (Fine)**     | ~50ms           | High-quality detection      | Hybrid multi-algorithm      |
+| **Level 4 (Precise)**  | ~200ms          | Maximum accuracy            | Sub-pixel refinement        |
 
 **Key Performance Features:**
 
@@ -452,10 +454,10 @@ The modular architecture delivers excellent performance across different precisi
 
 Based on actual benchmarks with an 8-second test video (1920x1080 background, 1920x870 foreground, ~480 frames):
 
-| Engine | Processing Time | Speed Ratio | Confidence | Notes |
-| --- | --- | --- | --- | --- |
-| **Full (default)** | 40.9 seconds | ~5x real-time | 1.000 (perfect) | Fastest overall with zero drift |
-| **Mask** | 45.8 seconds | ~6x real-time | 1.000 (perfect) | Best for letterboxed content |
+| Engine             | Processing Time | Speed Ratio   | Confidence      | Notes                           |
+| ------------------ | --------------- | ------------- | --------------- | ------------------------------- |
+| **Full (default)** | 40.9 seconds    | ~5x real-time | 1.000 (perfect) | Fastest overall with zero drift |
+| **Mask**           | 45.8 seconds    | ~6x real-time | 1.000 (perfect) | Best for letterboxed content    |
 
 **Key Performance Insights:**
 
@@ -493,9 +495,9 @@ To contribute to `vidkompy`, set up a development environment using `hatch`.
 
 ### 11.1. Setup
 
-1.  Clone the repository.
-2.  Ensure you have `hatch` installed (`pip install hatch`).
-3.  The project is managed through `hatch` environments defined in `pyproject.toml`.
+1. Clone the repository.
+1. Ensure you have `hatch` installed (`pip install hatch`).
+1. The project is managed through `hatch` environments defined in `pyproject.toml`.
 
 ### 11.2. Key Commands
 

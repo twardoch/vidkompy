@@ -33,7 +33,7 @@ def composite_videos(
     output: str | Path | None = None,
     # engine: str = "full", # MVP: Fixed to "full" (TunnelFullSyncer)
     drift_interval: int = 10,
-    margin: int = 8, # Note: Related to deferred TimeMode.BORDER
+    margin: int = 8,  # Note: Related to deferred TimeMode.BORDER
     smooth: bool = False,
     gpu: bool = False,  # Future GPU acceleration support
     window: int = 10,
@@ -161,7 +161,7 @@ def composite_videos(
         processor=processor,
         verbose=verbose,
         max_keyframes=max_keyframes,
-        engine_mode=engine_mode_mvp, # MVP: Use fixed engine mode
+        engine_mode=engine_mode_mvp,  # MVP: Use fixed engine mode
         drift_interval=drift_interval,
         window=window,
         spatial_precision=align_precision,
